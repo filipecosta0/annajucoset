@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-pure: #FFFFFF;
+  --color-soft: #FAFAFA;
+  --color-linen: #F4F1EC;
+  --color-crimson: #D91A1A;
+  --color-crimson-hover: #B81414;
+  --color-champagne: #C5A059;
+  --color-champagne-light: #E8D9BA;
+  --color-charcoal: #2B2B2B;
+  --color-muted: #6E6E6E;
+  --color-hairline: #EAE6DF;
+
+  --shadow-soft: 0 8px 30px rgba(43, 43, 43, 0.045);
+  --shadow-card: 0 12px 32px rgba(43, 43, 43, 0.06);
+  --shadow-drawer: -12px 0 40px rgba(43, 43, 43, 0.09);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: #2B2B2B;
+    background-color: #FFFFFF;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes softFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-in {
+  animation: softFadeIn 0.45s ease-out both;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAFAFA;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D8D2C8;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C5A059;
+}
