@@ -35,6 +35,7 @@ export const CartDrawer: React.FC = () => {
     updateQuantity,
     removeFromCart,
     appliedCoupon,
+    couponLabel,
     applyCoupon,
     removeCoupon,
     cep,
@@ -243,7 +244,8 @@ export const CartDrawer: React.FC = () => {
                   <div className="flex items-center justify-between text-xs">
                     <span className="inline-flex items-center gap-1.5 font-semibold text-[#2B2B2B]">
                       <Sparkles className="h-3.5 w-3.5 text-[#C5A059]" />
-                      Cupom {appliedCoupon} (10% OFF) ativo
+                      Cupom {appliedCoupon}
+                      {couponLabel ? ` (${couponLabel})` : ''} ativo
                     </span>
                     <button
                       type="button"
@@ -374,7 +376,7 @@ export const CartDrawer: React.FC = () => {
               </div>
               {discountAmount > 0 && (
                 <div className="flex justify-between font-medium text-[#C5A059]">
-                  <span>Desconto (10% OFF)</span>
+                  <span>Desconto {couponLabel ? `(${couponLabel})` : 'cupom'}</span>
                   <span>-{formatBRL(discountAmount)}</span>
                 </div>
               )}

@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Heart, Package, ShoppingBag, User, X } from 'lucide-react';
-import { formatBRL, PRODUCTS } from '../data/catalog';
+import { formatBRL } from '../data/catalog';
+import { useCatalog } from '../context/CatalogContext';
 import { useStore } from '../context/StoreContext';
 
 export const AccountModal: React.FC = () => {
@@ -13,11 +14,12 @@ export const AccountModal: React.FC = () => {
     addToCart,
     orders,
   } = useStore();
+  const { products } = useCatalog();
   const [tab, setTab] = useState<'favorites' | 'orders'>('favorites');
 
   if (!isAccountOpen) return null;
 
-  const favoriteProducts = PRODUCTS.filter((p) => favorites.includes(p.id));
+  const favoriteProducts = products.filter((p) => favorites.includes(p.id));
 
   return (
     <div

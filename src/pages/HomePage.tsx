@@ -5,21 +5,23 @@ import { CategoryStrip } from '../components/CategoryStrip';
 import { ConceptDivider } from '../components/ConceptDivider';
 import { HeroBanner } from '../components/HeroBanner';
 import { ProductCard } from '../components/ProductCard';
-import { MAIN_CATEGORIES, PRODUCTS } from '../data/catalog';
+import { MAIN_CATEGORIES } from '../data/catalog';
+import { useCatalog } from '../context/CatalogContext';
 import type { MainCategorySlug } from '../types/store';
 
 type ShowcaseTab = 'todos' | MainCategorySlug;
 
 export const HomePage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<ShowcaseTab>('todos');
+  const { products } = useCatalog();
 
   const showcasedProducts = useMemo(() => {
     const filtered =
       activeTab === 'todos'
-        ? PRODUCTS
-        : PRODUCTS.filter((p) => p.categories.includes(activeTab));
+        ? products
+        : products.filter((p) => p.categories.includes(activeTab));
     return filtered.slice(0, 8);
-  }, [activeTab]);
+  }, [activeTab, products]);
 
   return (
     <main className="animate-fade-in">

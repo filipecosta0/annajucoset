@@ -28,16 +28,6 @@ export interface ProductColor {
   hex: string;
 }
 
-export interface ProductReview {
-  id: string;
-  author: string;
-  city: string;
-  rating: number;
-  date: string;
-  comment: string;
-  sizeBought: SizeOption;
-}
-
 export interface Product {
   id: string;
   slug: string;
@@ -48,20 +38,18 @@ export interface Product {
   visualCategory: VisualCategorySlug;
   price: number;
   originalPrice?: number;
+  maxInstallments?: number;
   isNew?: boolean;
   images: string[];
   colors: ProductColor[];
   sizes: SizeOption[];
   fabric: FabricType;
   supportLevel: SupportLevel;
-  rating: number;
-  reviewCount: number;
   description: string;
   composition: string[];
   highlights: string[];
   care: string[];
   buyTogetherIds: string[];
-  reviews: ProductReview[];
 }
 
 export interface CartItem {
@@ -89,3 +77,41 @@ export interface FilterState {
   supportLevels: SupportLevel[];
   sortBy: 'featured' | 'price-asc' | 'price-desc' | 'newest';
 }
+
+export interface Coupon {
+  id: string;
+  code: string;
+  discountType: 'percent' | 'fixed';
+  value: number;
+  minOrderValue: number;
+  expiresAt: string;
+  active: boolean;
+}
+
+export interface TopBarConfig {
+  active: boolean;
+  leftText: string;
+  messages: string[];
+  ctaText: string;
+}
+
+export interface HeroBannerItem {
+  id: string;
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  ctaLabel: string;
+  ctaHref: string;
+  secondaryLabel: string;
+  secondaryHref: string;
+  imageDesktop: string;
+  imageMobile: string;
+  imageAlt: string;
+  active: boolean;
+}
+
+export interface SiteConfig {
+  topBar: TopBarConfig;
+  heroBanners: HeroBannerItem[];
+}
+

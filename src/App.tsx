@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom';
 import { Gift } from 'lucide-react';
 import { AccountModal } from './components/AccountModal';
 import { CartDrawer } from './components/CartDrawer';
@@ -8,7 +8,9 @@ import { Header } from './components/Header';
 import { SearchModal } from './components/SearchModal';
 import { WelcomeModal } from './components/WelcomeModal';
 import { WhatsAppButton } from './components/WhatsAppButton';
+import { CatalogProvider } from './context/CatalogContext';
 import { StoreProvider, useStore } from './context/StoreContext';
+import { AdminPage } from './pages/admin/AdminPage';
 import { CheckoutPage } from './pages/CheckoutPage';
 import { CollectionPage } from './pages/CollectionPage';
 import { HomePage } from './pages/HomePage';
@@ -23,15 +25,7 @@ const StoreShell: React.FC = () => {
       <Header />
 
       <div className="flex-1">
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/colecao" element={<CollectionPage />} />
-          <Route path="/colecao/:slug" element={<CollectionPage />} />
-          <Route path="/produto/:slug" element={<ProductDetailPage />} />
-          <Route path="/checkout" element={<CheckoutPage />} />
-          <Route path="/politicas/:topic" element={<PolicyPage />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+        <Outlet />
       </div>
 
       <Footer />
@@ -71,9 +65,22 @@ const StoreShell: React.FC = () => {
 export function App() {
   return (
     <BrowserRouter>
-      <StoreProvider>
-        <StoreShell />
-      </StoreProvider>
+      <CatalogProvider>
+        <StoreProvider>
+          <Routes>
+            <Route path="/admin/*" element={<AdminPage />} />
+            <Route element={<StoreShell />}>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/colecao" element={<CollectionPage />} />
+              <Route path="/colecao/:slug" element={<CollectionPage />} />
+              <Route path="/produto/:slug" element={<ProductDetailPage />} />
+              <Route path="/checkout" element={<CheckoutPage />} />
+              <Route path="/politicas/:topic" element={<PolicyPage />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Route>
+          </Routes>
+        </StoreProvider>
+      </CatalogProvider>
     </BrowserRouter>
   );
 }

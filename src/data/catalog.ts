@@ -1,7 +1,9 @@
 import type {
+  Coupon,
   MainCategorySlug,
   Product,
   ShippingQuote,
+  SiteConfig,
   VisualCategorySlug,
 } from '../types/store';
 
@@ -103,8 +105,6 @@ export const PRODUCTS: Product[] = [
     sizes: ['P', 'M', 'G', 'GG'],
     fabric: 'Renda Chantilly',
     supportLevel: 'Leve',
-    rating: 4.9,
-    reviewCount: 48,
     description:
       'Desenhado para celebrar a naturalidade com delicadeza absoluta. O Conjunto Chantilly Lumière une renda floral importada de toque macio, alças acetinadas com regulagem e ferragens banhadas a ouro champagne hipoalergênico.',
     composition: [
@@ -122,28 +122,6 @@ export const PRODUCTS: Product[] = [
       'Não torcer e secar à sombra em superfície plana',
     ],
     buyTogetherIds: ['aj-002', 'aj-006'],
-    reviews: [
-      {
-        id: 'rev-1',
-        author: 'Mariana Alencar',
-        city: 'São Paulo, SP',
-        rating: 5,
-        date: '18 nov 2026',
-        comment:
-          'A renda é incrivelmente macia, não pinica nada e os detalhes em dourado champagne são uma joia. Caimento perfeito!',
-        sizeBought: 'M',
-      },
-      {
-        id: 'rev-2',
-        author: 'Camila Vasconcelos',
-        city: 'Belo Horizonte, MG',
-        rating: 5,
-        date: '04 dez 2026',
-        comment:
-          'Entrega impecável, embalagem perfumada e o conjunto veste com uma leveza que eu nunca tinha sentido.',
-        sizeBought: 'P',
-      },
-    ],
   },
   {
     id: 'aj-002',
@@ -167,8 +145,6 @@ export const PRODUCTS: Product[] = [
     sizes: ['P', 'M', 'G', 'GG'],
     fabric: 'Renda Chantilly',
     supportLevel: 'Média',
-    rating: 5.0,
-    reviewCount: 34,
     description:
       'Peça statement do nosso atelier. O Body Rendez-Vous combina bojo anatômico com aro de sustentação média, recortes estratégicos em tule illusion e renda rubi exclusiva que valoriza a silhueta tanto na intimidade quanto em composições outwear com alfaiataria.',
     composition: [
@@ -186,18 +162,6 @@ export const PRODUCTS: Product[] = [
       'Não passar a ferro e evitar alvejantes',
     ],
     buyTogetherIds: ['aj-001', 'aj-007'],
-    reviews: [
-      {
-        id: 'rev-3',
-        author: 'Fernanda Lemos',
-        city: 'Curitiba, PR',
-        rating: 5,
-        date: '29 nov 2026',
-        comment:
-          'O vermelho é extremamente elegante, nada vulgar. Usei com um blazer off-white e recebi elogios a noite inteira.',
-        sizeBought: 'M',
-      },
-    ],
   },
   {
     id: 'aj-003',
@@ -222,8 +186,6 @@ export const PRODUCTS: Product[] = [
     sizes: ['P', 'M', 'G', 'GG'],
     fabric: 'Poliamida Seamless',
     supportLevel: 'Média',
-    rating: 4.9,
-    reviewCount: 62,
     description:
       'Inspirado na leveza do pilates e na força do movimento contínuo. Desenvolvido em tecnologia Seamless 3D com trama canelada respirável, cós anatômico de dupla compressão que não enrola e toque sedoso segunda pele.',
     composition: [
@@ -241,18 +203,6 @@ export const PRODUCTS: Product[] = [
       'Secar à sombra; não usar amaciante',
     ],
     buyTogetherIds: ['aj-005', 'aj-011'],
-    reviews: [
-      {
-        id: 'rev-4',
-        author: 'Juliana Freitas',
-        city: 'Rio de Janeiro, RJ',
-        rating: 5,
-        date: '07 dez 2026',
-        comment:
-          'A cor champagne é chiquérrima e não fica nada transparente! O cós segura super bem durante o treino de pilates e funcional.',
-        sizeBought: 'P',
-      },
-    ],
   },
   {
     id: 'aj-004',
@@ -277,8 +227,6 @@ export const PRODUCTS: Product[] = [
     sizes: ['P', 'M', 'G', 'GG'],
     fabric: 'Poliamida Power',
     supportLevel: 'Alta',
-    rating: 4.8,
-    reviewCount: 41,
     description:
       'Projetado para treinos de alto impacto e corrida. Tecido de compressão graduada que reduz a fadiga muscular, com recortes que alongam a silhueta e bolso discreto integrado para celular ou chave.',
     composition: [
@@ -295,18 +243,6 @@ export const PRODUCTS: Product[] = [
       'Não passar e não limpar a seco',
     ],
     buyTogetherIds: ['aj-005', 'aj-012'],
-    reviews: [
-      {
-        id: 'rev-5',
-        author: 'Beatriz Nogueira',
-        city: 'Porto Alegre, RS',
-        rating: 5,
-        date: '02 dez 2026',
-        comment:
-          'Uso para correr 10km e o top realmente não deixa nada balançar. Melhor custo-benefício que já comprei.',
-        sizeBought: 'G',
-      },
-    ],
   },
   {
     id: 'aj-005',
@@ -330,8 +266,6 @@ export const PRODUCTS: Product[] = [
     sizes: ['Único'],
     fabric: 'Modal Soft',
     supportLevel: 'Leve',
-    rating: 5.0,
-    reviewCount: 29,
     description:
       'Eleve o seu ritual de treino e autocuidado. Inclui garrafa térmica parede dupla (conserva 24h gelado), tapete ecológico de alta aderência com alça em algodão cru e par de meias caneladas com pontos antiderrapantes em silicone.',
     composition: [
@@ -349,18 +283,6 @@ export const PRODUCTS: Product[] = [
       'Lavar a garrafa com escova macia e sabão neutro',
     ],
     buyTogetherIds: ['aj-003', 'aj-004'],
-    reviews: [
-      {
-        id: 'rev-6',
-        author: 'Larissa Mendonça',
-        city: 'Brasília, DF',
-        rating: 5,
-        date: '09 dez 2026',
-        comment:
-          'Comprei para mim e já quero dar de presente para minha irmã. As meias e o tapete têm acabamento impecável.',
-        sizeBought: 'Único',
-      },
-    ],
   },
   {
     id: 'aj-006',
@@ -384,8 +306,6 @@ export const PRODUCTS: Product[] = [
     sizes: ['P', 'M', 'G', 'GG'],
     fabric: 'Cetim de Seda',
     supportLevel: 'Leve',
-    rating: 4.9,
-    reviewCount: 53,
     description:
       'Pensado para noites serenas e manhãs iluminadas. O Pijama Atelier une o frescor fluido do cetim toque de seda aos detalhes em renda Chantilly aplicados manualmente e reguladores banhados a ouro champagne.',
     composition: [
@@ -402,18 +322,6 @@ export const PRODUCTS: Product[] = [
       'Passar em temperatura mínima pelo avesso',
     ],
     buyTogetherIds: ['aj-001', 'aj-002'],
-    reviews: [
-      {
-        id: 'rev-7',
-        author: 'Renata Campos',
-        city: 'Campinas, SP',
-        rating: 5,
-        date: '01 dez 2026',
-        comment:
-          'Fresquinho, elegante e os acabamentos parecem peça de enxoval europeu. Uso todo fim de semana.',
-        sizeBought: 'M',
-      },
-    ],
   },
   {
     id: 'aj-007',
@@ -436,8 +344,6 @@ export const PRODUCTS: Product[] = [
     sizes: ['P', 'M', 'G', 'GG'],
     fabric: 'Renda Chantilly',
     supportLevel: 'Leve',
-    rating: 4.8,
-    reviewCount: 37,
     description:
       'Delicadeza atemporal para o dia a dia. Base alongada em elástico suave que oferece sustentação gentil sem a necessidade de aros metálicos.',
     composition: ['88% Poliamida, 12% Elastano', 'Forro busto em tule macio'],
@@ -447,7 +353,6 @@ export const PRODUCTS: Product[] = [
     ],
     care: ['Lavar à mão com água fria', 'Secar à sombra'],
     buyTogetherIds: ['aj-008', 'aj-001'],
-    reviews: [],
   },
   {
     id: 'aj-008',
@@ -469,15 +374,12 @@ export const PRODUCTS: Product[] = [
     sizes: ['P', 'M', 'G', 'GG'],
     fabric: 'Renda Chantilly',
     supportLevel: 'Leve',
-    rating: 4.9,
-    reviewCount: 28,
     description:
       'Laterais confortáveis em renda elástica de bico delicado que não aperta e não marca sob tecidos fluidos.',
     composition: ['88% Poliamida, 12% Elastano', 'Forro: 100% Algodão'],
     highlights: ['Zero marcação sob peças claras', 'Laterais macias anatômicas'],
     care: ['Lavar à mão com sabão neutro'],
     buyTogetherIds: ['aj-007', 'aj-006'],
-    reviews: [],
   },
   {
     id: 'aj-009',
@@ -500,15 +402,12 @@ export const PRODUCTS: Product[] = [
     sizes: ['P', 'M', 'G', 'GG'],
     fabric: 'Poliamida Seamless',
     supportLevel: 'Média',
-    rating: 4.9,
-    reviewCount: 22,
     description:
       'Decote arredondado elegante com costas nadador anatômicas que dão total liberdade aos ombros durante práticas de yoga, pilates e musculação.',
     composition: ['90% Poliamida Seamless, 10% Elastano'],
     highlights: ['Bojo removível', 'Cós largo anatômico'],
     care: ['Lavagem suave à máquina até 30°C'],
     buyTogetherIds: ['aj-010', 'aj-005'],
-    reviews: [],
   },
   {
     id: 'aj-010',
@@ -530,15 +429,12 @@ export const PRODUCTS: Product[] = [
     sizes: ['P', 'M', 'G', 'GG'],
     fabric: 'Poliamida Seamless',
     supportLevel: 'Média',
-    rating: 4.8,
-    reviewCount: 31,
     description:
       'Modelagem inteligente sem costura lateral que acompanha cada movimento sem enrolar o cós. Acabamento fosco sofisticado.',
     composition: ['90% Poliamida Seamless, 10% Elastano'],
     highlights: ['Zero transparência', 'Cós alto com compressão suave'],
     care: ['Secar à sombra'],
     buyTogetherIds: ['aj-009', 'aj-005'],
-    reviews: [],
   },
   {
     id: 'aj-011',
@@ -558,15 +454,12 @@ export const PRODUCTS: Product[] = [
     sizes: ['P', 'M', 'G', 'GG'],
     fabric: 'Poliamida Power',
     supportLevel: 'Alta',
-    rating: 4.9,
-    reviewCount: 19,
     description:
       'Sustentação firme e segura com recortes que dispersam o calor corporal. Ideal para mulheres que exigem performance com estética limpa.',
     composition: ['78% Poliamida, 22% Elastano Black Lycra®'],
     highlights: ['Nível máximo de firmeza', 'Secagem ultra-rápida'],
     care: ['Lavar à máquina no modo delicado'],
     buyTogetherIds: ['aj-012', 'aj-005'],
-    reviews: [],
   },
   {
     id: 'aj-012',
@@ -586,23 +479,123 @@ export const PRODUCTS: Product[] = [
     sizes: ['P', 'M', 'G', 'GG'],
     fabric: 'Poliamida Power',
     supportLevel: 'Alta',
-    rating: 4.8,
-    reviewCount: 25,
     description:
       'Compressão graduada que estabiliza a musculatura durante treinos intensos, com dois bolsos ergonômicos integrados às laterais.',
     composition: ['78% Poliamida, 22% Elastano Black Lycra®'],
     highlights: ['Bolsos laterais profundos', 'Proteção solar UV50+'],
     care: ['Lavar do avesso com água fria'],
     buyTogetherIds: ['aj-011', 'aj-005'],
-    reviews: [],
   },
 ];
+
+export const DEFAULT_COUPONS: Coupon[] = [
+  {
+    id: 'cp-annaju10',
+    code: 'ANNAJU10',
+    discountType: 'percent',
+    value: 10,
+    minOrderValue: 0,
+    expiresAt: '2027-12-31',
+    active: true,
+  },
+  {
+    id: 'cp-bemvinda',
+    code: 'BEMVINDA10',
+    discountType: 'percent',
+    value: 10,
+    minOrderValue: 150,
+    expiresAt: '2027-12-31',
+    active: true,
+  },
+];
+
+export const DEFAULT_SITE_CONFIG: SiteConfig = {
+  topBar: {
+    active: true,
+    leftText: 'Curadoria em Moda Íntima & Esportiva',
+    messages: [
+      'Frete Grátis acima de R$ 299,90 • Até 6x sem juros • 5% OFF no Pix',
+      '1ª Troca Grátis em até 30 dias • Envio rápido em 24h úteis',
+    ],
+    ctaText: 'Ganhe 10% OFF',
+  },
+  heroBanners: [
+    {
+      id: 'lingerie',
+      eyebrow: 'Coleção Atelier Intimates',
+      title: 'A Arte da Leveza Feminina',
+      subtitle:
+        'Rendas francesas Chantilly, cetim toque de seda e modelagem anatômica pensada para envolver a pele com sofisticação.',
+      ctaLabel: 'Explorar Coleção',
+      ctaHref: '/colecao/moda-intima',
+      secondaryLabel: 'Ver Conjuntos',
+      secondaryHref: '/colecao/conjuntos',
+      imageDesktop: '/images/hero-lingerie.jpg',
+      imageMobile: '/images/hero-lingerie.jpg',
+      imageAlt: 'Renda francesa marfim e malha champagne do atelier Annaju Closet',
+      active: true,
+    },
+    {
+      id: 'fitness',
+      eyebrow: 'Performance & Wellness',
+      title: 'Movimento em Plena Harmonia',
+      subtitle:
+        'Tecnologia seamless e alta compressão com zero transparência. Peças esportivas desenhadas para o ritmo elegante do seu dia.',
+      ctaLabel: 'Explorar Coleção',
+      ctaHref: '/colecao/moda-esportiva',
+      secondaryLabel: 'Lançamentos Fitness',
+      secondaryHref: '/colecao/lancamentos',
+      imageDesktop: '/images/hero-fitness.jpg',
+      imageMobile: '/images/hero-fitness.jpg',
+      imageAlt: 'Campanha moda esportiva feminina Annaju Closet em estúdio iluminado',
+      active: true,
+    },
+  ],
+};
 
 export function formatBRL(value: number): string {
   return value.toLocaleString('pt-BR', {
     style: 'currency',
     currency: 'BRL',
   });
+}
+
+export function matchCoupon(coupons: Coupon[], rawCode: string): Coupon | undefined {
+  const normalized = rawCode.trim().toUpperCase();
+  if (!normalized) return undefined;
+  return coupons.find((coupon) => coupon.code.trim().toUpperCase() === normalized);
+}
+
+export function formatCouponOff(coupon: Coupon): string {
+  if (coupon.discountType === 'percent') return `${coupon.value}% OFF`;
+  return `${formatBRL(coupon.value)} OFF`;
+}
+
+export function explainCouponRejection(coupon: Coupon, subtotal: number): string | null {
+  if (!coupon.active) return 'Este cupom está desativado.';
+  if (coupon.expiresAt) {
+    const end = new Date(`${coupon.expiresAt}T23:59:59`);
+    if (!Number.isNaN(end.getTime()) && end.getTime() < Date.now()) {
+      return 'Este cupom expirou.';
+    }
+  }
+  if (coupon.minOrderValue > 0 && subtotal < coupon.minOrderValue) {
+    return `Válido para compras a partir de ${formatBRL(coupon.minOrderValue)}.`;
+  }
+  if (coupon.discountType === 'percent' && (coupon.value <= 0 || coupon.value > 100)) {
+    return 'Cupom com percentual inválido.';
+  }
+  if (coupon.discountType === 'fixed' && coupon.value <= 0) {
+    return 'Cupom com valor inválido.';
+  }
+  return null;
+}
+
+export function computeCouponDiscount(coupon: Coupon, subtotal: number): number {
+  if (explainCouponRejection(coupon, subtotal)) return 0;
+  const raw =
+    coupon.discountType === 'percent' ? subtotal * (coupon.value / 100) : coupon.value;
+  return Math.round(Math.min(subtotal, Math.max(0, raw)) * 100) / 100;
 }
 
 export function formatInstallment(value: number, installments = 6): string {

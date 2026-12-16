@@ -31,6 +31,7 @@ export const CheckoutPage: React.FC = () => {
     clearCart,
     addOrder,
     showToast,
+    couponLabel,
   } = useStore();
 
   const [paymentMethod, setPaymentMethod] = useState<'pix' | 'credit'>('pix');
@@ -249,7 +250,7 @@ export const CheckoutPage: React.FC = () => {
                   required
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  placeholder="(11) 99999-9999"
+                  placeholder="(75) 98340-3662"
                   className="w-full rounded-[9px] border border-[#EAE6DF] bg-[#FAFAFA] px-3.5 py-2.5 text-sm text-[#2B2B2B] focus:border-[#C5A059] focus:bg-white focus:outline-none"
                 />
               </div>
@@ -557,7 +558,7 @@ export const CheckoutPage: React.FC = () => {
               </div>
               {discountAmount > 0 && (
                 <div className="flex justify-between font-medium text-[#C5A059]">
-                  <span>Cupom 10% OFF</span>
+                  <span>Cupom {couponLabel ?? 'aplicado'}</span>
                   <span>-{formatBRL(discountAmount)}</span>
                 </div>
               )}

@@ -1,12 +1,14 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ProductCard } from '../components/ProductCard';
-import { SmartFilterBar } from '../components/SmartFilterBar';
-import { MAIN_CATEGORIES, PRODUCTS, VISUAL_CATEGORIES } from '../data/catalog';
+import { CollectionToolbar, SmartFilterBar } from '../components/SmartFilterBar';
+import { MAIN_CATEGORIES, VISUAL_CATEGORIES } from '../data/catalog';
+import { useCatalog } from '../context/CatalogContext';
 import type { FilterState, MainCategorySlug, VisualCategorySlug } from '../types/store';
 
 export const CollectionPage: React.FC = () => {
   const { slug } = useParams<{ slug?: string }>();
+  const { products } = useCatalog();
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   const activeCategory =
@@ -51,7 +53,7 @@ export const CollectionPage: React.FC = () => {
   }, [slug]);
 
   const filteredProducts = useMemo(() => {
-    let list = PRODUCTS.filter((p) => {
+    let list = products.filter((p) => {
       if (activeCategory !== 'todas') {
         const matchesMain = p.categories.includes(
           activeCategory as MainCategorySlug
@@ -94,10 +96,10 @@ export const CollectionPage: React.FC = () => {
       list = [...list].sort((a, b) => Number(Boolean(b.isNew)) - Number(Boolean(a.isNew)));
     }
     return list;
-  }, [activeCategory, filters]);
+  }, [activeCategory, filters, products]);
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12 animate-fade-in">
+    <main className="mx-auto w-full max-w-7xl min-w-0 px-4 py-10 sm:px-6 lg:px-8 lg:py-12 animate-fade-in">
       {/* Breadcrumb & Header */}
       <nav className="mb-4 flex items-center gap-2 text-xs text-[#6E6E6E]">
         <Link to="/" className="hover:text-[#2B2B2B]">
@@ -143,19 +145,22 @@ export const CollectionPage: React.FC = () => {
         </div>
       </div>
 
+      {/* Toolbar de contagem + ordenação (largura total, nunca comprimida) */}
+      <CollectionToolbar
+        filters={filters}
+        onChange={setFilters}
+        totalResults={filteredProducts.length}
+        mobileOpen={mobileFiltersOpen}
+        setMobileOpen={setMobileFiltersOpen}
+      />
+
       {/* Layout: Desktop Sidebar + Product Grid */}
-      <div className="grid gap-8 lg:grid-cols-12">
-        <div className="lg:col-span-3">
-          <SmartFilterBar
-            filters={filters}
-            onChange={setFilters}
-            totalResults={filteredProducts.length}
-            mobileOpen={mobileFiltersOpen}
-            setMobileOpen={setMobileFiltersOpen}
-          />
+      <div className="grid w-full min-w-0 gap-8 lg:grid-cols-12">
+        <div className="w-full min-w-0 lg:col-span-3">
+          <SmartFilterBar filters={filters} onChange={setFilters} />
         </div>
 
-        <div className="lg:col-span-9">
+        <div className="w-full min-w-0 lg:col-span-9">
           {filteredProducts.length === 0 ? (
             <div className="rounded-[12px] border border-[#EAE6DF] bg-[#FAFAFA] py-16 text-center">
               <p className="font-editorial text-2xl text-[#2B2B2B]">
@@ -181,7 +186,7 @@ export const CollectionPage: React.FC = () => {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-2 gap-4 sm:gap-5 xl:grid-cols-3">
+            <div className="grid w-full min-w-0 grid-cols-2 gap-4 sm:gap-5 xl:grid-cols-3">
               {filteredProducts.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}

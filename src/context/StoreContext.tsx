@@ -1,11 +1,16 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import {
   calculateShippingByCep,
+  computeCouponDiscount,
+  explainCouponRejection,
+  formatCouponOff,
   FREE_SHIPPING_THRESHOLD,
+  matchCoupon,
   PIX_DISCOUNT_RATE,
   WELCOME_COUPON_CODE,
 } from '../data/catalog';
 import type { CartItem, Product, ProductColor, ShippingQuote, SizeOption } from '../types/store';
+import { useCatalog } from './CatalogContext';
 
 export interface OrderRecord {
   id: string;
@@ -45,6 +50,7 @@ interface StoreContextValue {
   isFavorite: (productId: string) => boolean;
 
   appliedCoupon: string | null;
+  couponLabel: string | null;
   applyCoupon: (code: string) => { ok: boolean; message: string };
   removeCoupon: () => void;
 
@@ -83,6 +89,7 @@ const STORAGE_KEYS = {
 };
 
 export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { products, coupons } = useCatalog();
   const [cart, setCart] = useState<CartItem[]>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEYS.cart);
@@ -167,6 +174,38 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       // ignore
     }
   }, [orders]);
+
+  useEffect(() => {
+    setCart((prev) => {
+      if (prev.length === 0) return prev;
+      let changed = false;
+      const next: CartItem[] = [];
+      for (const item of prev) {
+        const fresh = products.find((product) => product.id === item.product.id);
+        if (!fresh) {
+          changed = true;
+          continue;
+        }
+        const color =
+          fresh.colors.find((option) => option.name === item.color.name) ??
+          fresh.colors[0] ??
+          item.color;
+        const size = fresh.sizes.includes(item.size) ? item.size : (fresh.sizes[0] ?? item.size);
+        const id = `${fresh.id}-${size}-${color.name}`;
+        const same =
+          id === item.id &&
+          size === item.size &&
+          color.name === item.color.name &&
+          fresh.price === item.product.price &&
+          fresh.name === item.product.name &&
+          fresh.originalPrice === item.product.originalPrice &&
+          fresh.images[0] === item.product.images[0];
+        if (!same) changed = true;
+        next.push(same ? item : { ...item, id, product: fresh, color, size });
+      }
+      return changed ? next : prev;
+    });
+  }, [products]);
 
   // Welcome trigger: discreetly opens after 3.8s on first visit if not dismissed/claimed
   useEffect(() => {
@@ -256,12 +295,16 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const isFavorite = (productId: string) => favorites.includes(productId);
 
   const applyCoupon = (rawCode: string): { ok: boolean; message: string } => {
-    const normalized = rawCode.trim().toUpperCase();
-    if (normalized === WELCOME_COUPON_CODE || normalized === 'BEMVINDA10') {
-      setAppliedCoupon(WELCOME_COUPON_CODE);
-      return { ok: true, message: 'Cupom ANNAJU10 aplicado (10% OFF)!' };
-    }
-    return { ok: false, message: 'Cupom não encontrado ou expirado.' };
+    const coupon = matchCoupon(coupons, rawCode);
+    if (!coupon) return { ok: false, message: 'Cupom não encontrado ou expirado.' };
+    const currentSubtotal = cart.reduce(
+      (acc, item) => acc + item.product.price * item.quantity,
+      0
+    );
+    const rejection = explainCouponRejection(coupon, currentSubtotal);
+    if (rejection) return { ok: false, message: rejection };
+    setAppliedCoupon(coupon.code);
+    return { ok: true, message: `Cupom ${coupon.code} aplicado (${formatCouponOff(coupon)})!` };
   };
 
   const removeCoupon = () => setAppliedCoupon(null);
@@ -308,10 +351,15 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     [cart]
   );
 
-  const discountAmount = useMemo(() => {
-    if (!appliedCoupon) return 0;
-    return subtotal * 0.1;
-  }, [appliedCoupon, subtotal]);
+  const matchedCoupon = appliedCoupon ? matchCoupon(coupons, appliedCoupon) : undefined;
+
+  const discountAmount = useMemo(
+    () => (matchedCoupon ? computeCouponDiscount(matchedCoupon, subtotal) : 0),
+    [matchedCoupon, subtotal]
+  );
+
+  const couponLabel =
+    matchedCoupon && discountAmount > 0 ? formatCouponOff(matchedCoupon) : null;
 
   const discountedSubtotal = Math.max(0, subtotal - discountAmount);
 
@@ -362,6 +410,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         toggleFavorite,
         isFavorite,
         appliedCoupon,
+        couponLabel,
         applyCoupon,
         removeCoupon,
         cep,

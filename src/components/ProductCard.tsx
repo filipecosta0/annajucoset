@@ -33,7 +33,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
   return (
     <article
-      className="group relative flex flex-col rounded-[12px] border border-[#EAE6DF]/70 bg-white p-2.5 transition-all duration-300 hover:border-[#C5A059]/70 hover:shadow-[0_12px_32px_rgba(43,43,43,0.06)]"
+      className="group relative flex w-full min-w-0 flex-col rounded-[12px] border border-[#EAE6DF]/70 bg-white p-2.5 transition-all duration-300 hover:border-[#C5A059]/70 hover:shadow-[0_12px_32px_rgba(43,43,43,0.06)]"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
@@ -137,14 +137,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
       </Link>
 
       {/* Product Info */}
-      <div className="flex flex-1 flex-col justify-between px-1.5 pb-1.5 pt-3">
-        <div>
-          <div className="mb-1.5 flex items-center justify-between gap-2">
-            <span className="text-[10px] font-medium tracking-[0.1em] text-[#C5A059] uppercase">
+      <div className="flex min-w-0 flex-1 flex-col justify-between px-1.5 pb-1.5 pt-3">
+        <div className="min-w-0">
+          <div className="mb-1.5 flex min-w-0 items-center justify-between gap-2">
+            <span className="min-w-0 truncate text-[10px] font-medium tracking-[0.1em] text-[#C5A059] uppercase">
               {product.fabric}
             </span>
             {/* Color swatches */}
-            <div className="flex items-center gap-1">
+            <div className="flex shrink-0 items-center gap-1">
               {product.colors.map((c) => (
                 <span
                   key={c.name}
@@ -157,14 +157,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           </div>
 
           <Link to={`/produto/${product.slug}`}>
-            <h3 className="font-editorial text-lg font-medium leading-snug text-[#2B2B2B] transition-colors group-hover:text-[#C5A059] sm:text-[19px]">
+            <h3 className="break-words font-editorial text-lg font-medium leading-snug text-[#2B2B2B] transition-colors group-hover:text-[#C5A059] sm:text-[19px]">
               {product.name}
             </h3>
           </Link>
         </div>
 
-        <div className="mt-2.5">
-          <div className="flex items-baseline gap-2">
+        <div className="mt-2.5 min-w-0">
+          <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5">
             <span className="text-sm font-semibold text-[#2B2B2B] sm:text-base">
               {formatBRL(product.price)}
             </span>
@@ -175,16 +175,16 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             )}
           </div>
           <p className="mt-0.5 text-[11px] text-[#6E6E6E]">
-            ou {formatInstallment(product.price)}
+            ou {formatInstallment(product.price, product.maxInstallments ?? 6)}
           </p>
 
           {/* Mobile quick add bar */}
-          <div className="mt-2.5 flex items-center gap-1.5 lg:hidden">
+          <div className="mt-2.5 flex min-w-0 items-center gap-1.5 lg:hidden">
             <select
               aria-label={`Selecionar tamanho de ${product.name}`}
               value={selectedSize}
               onChange={(e) => setSelectedSize(e.target.value as SizeOption)}
-              className="rounded-[7px] border border-[#EAE6DF] bg-[#FAFAFA] px-2 py-1.5 text-[11px] font-semibold text-[#2B2B2B]"
+              className="min-w-0 flex-1 basis-0 rounded-[7px] border border-[#EAE6DF] bg-[#FAFAFA] px-1.5 py-1.5 text-[11px] font-semibold text-[#2B2B2B]"
             >
               {product.sizes.map((s) => (
                 <option key={s} value={s}>
@@ -195,9 +195,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             <button
               type="button"
               onClick={handleQuickAdd}
-              className="flex flex-1 items-center justify-center gap-1 rounded-[7px] bg-[#D91A1A] py-1.5 text-[10px] font-semibold tracking-wider text-white uppercase"
+              className="flex min-w-0 flex-1 basis-0 items-center justify-center gap-1 rounded-[7px] bg-[#D91A1A] px-1 py-1.5 text-[10px] font-semibold tracking-normal text-white uppercase sm:tracking-wider"
             >
-              <ShoppingBag className="h-3 w-3" />
+              <ShoppingBag className="h-3 w-3 max-[359px]:hidden" />
               Sacola
             </button>
           </div>

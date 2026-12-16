@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Search, Sparkles, X } from 'lucide-react';
-import { formatBRL, PRODUCTS } from '../data/catalog';
+import { formatBRL } from '../data/catalog';
+import { useCatalog } from '../context/CatalogContext';
 import { useStore } from '../context/StoreContext';
 
 const POPULAR_TERMS = [
@@ -15,6 +16,7 @@ const POPULAR_TERMS = [
 
 export const SearchModal: React.FC = () => {
   const { isSearchOpen, setIsSearchOpen } = useStore();
+  const { products } = useCatalog();
   const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
@@ -40,8 +42,8 @@ export const SearchModal: React.FC = () => {
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return PRODUCTS.slice(0, 4);
-    return PRODUCTS.filter(
+    if (!q) return products.slice(0, 4);
+    return products.filter(
       (p) =>
         p.name.toLowerCase().includes(q) ||
         p.shortTagline.toLowerCase().includes(q) ||
@@ -50,7 +52,7 @@ export const SearchModal: React.FC = () => {
         p.categories.some((c) => c.toLowerCase().includes(q)) ||
         p.colors.some((c) => c.name.toLowerCase().includes(q))
     );
-  }, [query]);
+  }, [query, products]);
 
   if (!isSearchOpen) return null;
 

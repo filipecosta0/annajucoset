@@ -5,7 +5,7 @@ export const WhatsAppButton: React.FC = () => {
   const [open, setOpen] = useState(false);
 
   const whatsappUrl =
-    'https://wa.me/5511999999999?text=Ol%C3%A1%2C%20Annaju%20Closet!%20Gostaria%20de%20ajuda%20para%20escolher%20minhas%20pe%C3%A7as.';
+    'https://wa.me/5575983403662?text=Ol%C3%A1%2C%20Annaju%20Closet!%20Gostaria%20de%20ajuda%20para%20escolher%20minhas%20pe%C3%A7as.';
 
   return (
     <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5">
@@ -28,7 +28,16 @@ export const WhatsAppButton: React.FC = () => {
             Dúvidas de tamanho ou caimento?
           </p>
           <p className="mt-1 text-xs leading-relaxed text-[#6E6E6E]">
-            Nossas consultoras atendem pelo WhatsApp de seg. a sáb., das 9h às 19h.
+            Nossas consultoras atendem pelo WhatsApp{' '}
+            <a
+              href="https://wa.me/5575983403662"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-[#2B2B2B] underline-offset-2 hover:text-[#C5A059] hover:underline"
+            >
+              (75) 98340-3662
+            </a>{' '}
+            de seg. a sáb., das 9h às 19h.
           </p>
           <a
             href={whatsappUrl}

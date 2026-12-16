@@ -11,7 +11,6 @@ import {
   ShieldCheck,
   ShoppingBag,
   Sparkles,
-  Star,
   Truck,
 } from 'lucide-react';
 import { ProductCard } from '../components/ProductCard';
@@ -22,29 +21,45 @@ import {
   formatBRL,
   formatInstallment,
   PIX_DISCOUNT_RATE,
-  PRODUCTS,
 } from '../data/catalog';
+import { useCatalog } from '../context/CatalogContext';
 import { useStore } from '../context/StoreContext';
 import type { Product, ProductColor, ShippingQuote, SizeOption } from '../types/store';
 
 export const ProductDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
+  const { products } = useCatalog();
+  const product = products.find((item) => item.slug === slug);
 
-  const product = useMemo(
-    () => PRODUCTS.find((p) => p.slug === slug) ?? PRODUCTS[0],
-    [slug]
-  );
+  if (!product) {
+    return (
+      <main className="mx-auto max-w-3xl px-6 py-24 text-center">
+        <p className="text-[11px] font-semibold tracking-[0.2em] text-[#C5A059] uppercase">Catálogo</p>
+        <h1 className="font-editorial mt-2 text-4xl text-[#2B2B2B]">Peça não encontrada</h1>
+        <p className="mt-3 text-sm text-[#6E6E6E]">Essa peça não está mais disponível na Annaju Closet.</p>
+        <Link
+          to="/colecao"
+          className="mt-6 inline-flex rounded-[10px] bg-[#C81E1E] px-5 py-2.5 text-xs font-semibold tracking-[0.12em] text-white uppercase"
+        >
+          Ver coleção
+        </Link>
+      </main>
+    );
+  }
 
   return <ProductDetailView key={product.id} product={product} />;
 };
 
 const ProductDetailView: React.FC<{ product: Product }> = ({ product }) => {
   const { addToCart, toggleFavorite, isFavorite } = useStore();
+  const { products } = useCatalog();
 
   const [selectedImage, setSelectedImage] = useState(0);
-  const [selectedColor, setSelectedColor] = useState<ProductColor>(product.colors[0]);
+  const [selectedColor, setSelectedColor] = useState<ProductColor>(
+    product.colors[0] ?? { name: 'Única', hex: '#F3EDE2' }
+  );
   const [selectedSize, setSelectedSize] = useState<SizeOption>(
-    product.sizes.includes('M') ? 'M' : product.sizes[0]
+    product.sizes.includes('M') ? 'M' : (product.sizes[0] ?? 'M')
   );
   const [quantity, setQuantity] = useState(1);
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
@@ -64,9 +79,9 @@ const ProductDetailView: React.FC<{ product: Product }> = ({ product }) => {
   const buyTogetherProducts = useMemo(
     () =>
       product.buyTogetherIds
-        .map((id) => PRODUCTS.find((p) => p.id === id))
+        .map((id) => products.find((p) => p.id === id))
         .filter((p): p is NonNullable<typeof p> => Boolean(p)),
-    [product.buyTogetherIds]
+    [product.buyTogetherIds, products]
   );
 
   const primaryCompanion = buyTogetherProducts[0];
@@ -74,12 +89,12 @@ const ProductDetailView: React.FC<{ product: Product }> = ({ product }) => {
 
   const relatedProducts = useMemo(
     () =>
-      PRODUCTS.filter(
+      products.filter(
         (p) =>
           p.id !== product.id &&
           p.categories.some((c) => product.categories.includes(c))
       ).slice(0, 4),
-    [product]
+    [product, products]
   );
 
   const handleCepCheck = (e: React.FormEvent) => {
@@ -170,21 +185,6 @@ const ProductDetailView: React.FC<{ product: Product }> = ({ product }) => {
 
           <p className="mt-1.5 text-sm text-[#6E6E6E]">{product.shortTagline}</p>
 
-          {/* Champagne Gold Star Rating */}
-          <div className="mt-3 flex items-center gap-2">
-            <div className="flex items-center gap-0.5 text-[#C5A059]">
-              {Array.from({ length: 5 }).map((_, idx) => (
-                <Star key={idx} className="h-4 w-4 fill-[#C5A059]" />
-              ))}
-            </div>
-            <span className="text-xs font-semibold text-[#2B2B2B]">
-              {product.rating.toFixed(1)}
-            </span>
-            <span className="text-xs text-[#6E6E6E]">
-              ({product.reviewCount} avaliações)
-            </span>
-          </div>
-
           {/* Pricing Block */}
           <div className="mt-5 rounded-[12px] border border-[#EAE6DF] bg-[#FAFAFA] p-4">
             <div className="flex items-baseline gap-2.5">
@@ -198,7 +198,7 @@ const ProductDetailView: React.FC<{ product: Product }> = ({ product }) => {
               )}
             </div>
             <p className="mt-1 text-xs text-[#6E6E6E]">
-              ou <strong className="text-[#2B2B2B]">{formatInstallment(product.price)}</strong>
+              ou <strong className="text-[#2B2B2B]">{formatInstallment(product.price, product.maxInstallments ?? 6)}</strong>
             </p>
             <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#C5A059]">
               <Sparkles className="h-3.5 w-3.5" />
@@ -544,39 +544,6 @@ const ProductDetailView: React.FC<{ product: Product }> = ({ product }) => {
                 Adicionar os 2 à Sacola
               </button>
             </div>
-          </div>
-        </section>
-      )}
-
-      {/* Customer Reviews */}
-      {product.reviews.length > 0 && (
-        <section className="mt-16 border-t border-[#EAE6DF] pt-12">
-          <h2 className="font-editorial text-2xl font-medium text-[#2B2B2B] sm:text-3xl">
-            Avaliações de Clientes
-          </h2>
-          <div className="mt-6 grid gap-5 md:grid-cols-2">
-            {product.reviews.map((rev) => (
-              <div
-                key={rev.id}
-                className="rounded-[12px] border border-[#EAE6DF] bg-[#FAFAFA] p-5"
-              >
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-0.5 text-[#C5A059]">
-                    {Array.from({ length: rev.rating }).map((_, i) => (
-                      <Star key={i} className="h-3.5 w-3.5 fill-[#C5A059]" />
-                    ))}
-                  </div>
-                  <span className="text-[11px] text-[#6E6E6E]">{rev.date}</span>
-                </div>
-                <p className="mt-3 text-sm leading-relaxed text-[#2B2B2B]">
-                  &ldquo;{rev.comment}&rdquo;
-                </p>
-                <p className="mt-3 text-[11px] text-[#6E6E6E]">
-                  <strong className="text-[#2B2B2B]">{rev.author}</strong> • {rev.city}{' '}
-                  • Comprou tamanho {rev.sizeBought}
-                </p>
-              </div>
-            ))}
           </div>
         </section>
       )}

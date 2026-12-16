@@ -28,9 +28,12 @@ const FABRICS: FabricType[] = [
 
 const SUPPORT_LEVELS: SupportLevel[] = ['Leve', 'Média', 'Alta'];
 
-interface SmartFilterBarProps {
+interface FilterPanelProps {
   filters: FilterState;
   onChange: (next: FilterState) => void;
+}
+
+interface CollectionToolbarProps extends FilterPanelProps {
   totalResults: number;
   mobileOpen: boolean;
   setMobileOpen: (open: boolean) => void;
@@ -42,29 +45,17 @@ function toggleArrayItem<T>(list: T[], value: T): T[] {
     : [...list, value];
 }
 
-export const SmartFilterBar: React.FC<SmartFilterBarProps> = ({
-  filters,
-  onChange,
-  totalResults,
-  mobileOpen,
-  setMobileOpen,
-}) => {
-  const activeCount =
+function countActiveFilters(filters: FilterState): number {
+  return (
     filters.sizes.length +
     filters.colors.length +
     filters.fabrics.length +
-    filters.supportLevels.length;
+    filters.supportLevels.length
+  );
+}
 
-  const clearAll = () =>
-    onChange({
-      ...filters,
-      sizes: [],
-      colors: [],
-      fabrics: [],
-      supportLevels: [],
-    });
-
-  const FilterSections = (
+const FilterSections: React.FC<FilterPanelProps> = ({ filters, onChange }) => {
+  return (
     <div className="space-y-6">
       {/* Tamanho */}
       <div>
@@ -194,12 +185,34 @@ export const SmartFilterBar: React.FC<SmartFilterBarProps> = ({
       </div>
     </div>
   );
+};
+
+/**
+ * Barra superior da coleção (contagem, ordenação e filtros mobile).
+ * Fica fora das colunas laterais para nunca ser comprimida/cortada.
+ */
+export const CollectionToolbar: React.FC<CollectionToolbarProps> = ({
+  filters,
+  onChange,
+  totalResults,
+  mobileOpen,
+  setMobileOpen,
+}) => {
+  const activeCount = countActiveFilters(filters);
+
+  const clearAll = () =>
+    onChange({
+      ...filters,
+      sizes: [],
+      colors: [],
+      fabrics: [],
+      supportLevels: [],
+    });
 
   return (
-    <>
-      {/* Top toolbar */}
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-[#EAE6DF] pb-4">
-        <div className="flex items-center gap-3">
+    <div className="w-full min-w-0">
+      <div className="flex w-full min-w-0 flex-wrap items-center justify-between gap-3 border-b border-[#EAE6DF] pb-4">
+        <div className="flex min-w-0 flex-wrap items-center gap-3">
           <button
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
@@ -224,11 +237,8 @@ export const SmartFilterBar: React.FC<SmartFilterBarProps> = ({
           )}
         </div>
 
-        <div className="flex items-center gap-2">
-          <label
-            htmlFor="sort-select"
-            className="text-xs text-[#6E6E6E]"
-          >
+        <div className="flex shrink-0 items-center gap-2">
+          <label htmlFor="sort-select" className="whitespace-nowrap text-xs text-[#6E6E6E]">
             Ordenar:
           </label>
           <select
@@ -240,7 +250,7 @@ export const SmartFilterBar: React.FC<SmartFilterBarProps> = ({
                 sortBy: e.target.value as FilterState['sortBy'],
               })
             }
-            className="rounded-[8px] border border-[#EAE6DF] bg-[#FAFAFA] px-3 py-1.5 text-xs font-medium text-[#2B2B2B] focus:border-[#C5A059] focus:outline-none"
+            className="max-w-full rounded-[8px] border border-[#EAE6DF] bg-[#FAFAFA] px-3 py-1.5 text-xs font-medium text-[#2B2B2B] focus:border-[#C5A059] focus:outline-none"
           >
             <option value="featured">Destaques</option>
             <option value="newest">Lançamentos</option>
@@ -252,7 +262,7 @@ export const SmartFilterBar: React.FC<SmartFilterBarProps> = ({
 
       {/* Mobile collapsible filters */}
       {mobileOpen && (
-        <div className="mb-6 rounded-[12px] border border-[#EAE6DF] bg-[#FAFAFA] p-5 lg:hidden animate-fade-in">
+        <div className="mt-6 rounded-[12px] border border-[#EAE6DF] bg-[#FAFAFA] p-5 lg:hidden animate-fade-in">
           <div className="mb-4 flex items-center justify-between">
             <span className="text-xs font-semibold tracking-wider text-[#2B2B2B] uppercase">
               Filtro Inteligente
@@ -260,36 +270,51 @@ export const SmartFilterBar: React.FC<SmartFilterBarProps> = ({
             <button
               type="button"
               onClick={() => setMobileOpen(false)}
-              className="text-xs text-[#6E6E6E]"
+              className="text-xs text-[#6E6E6E] cursor-pointer"
             >
               Fechar
             </button>
           </div>
-          {FilterSections}
+          <FilterSections filters={filters} onChange={onChange} />
         </div>
       )}
+    </div>
+  );
+};
 
-      {/* Desktop Sidebar rendered by parent */}
-      <aside className="hidden lg:block">
-        <div className="sticky top-24 rounded-[12px] border border-[#EAE6DF] bg-[#FAFAFA] p-5">
-          <div className="mb-5 flex items-center justify-between border-b border-[#EAE6DF] pb-3">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-[#2B2B2B] uppercase">
-              <SlidersHorizontal className="h-3.5 w-3.5 text-[#C5A059]" />
-              Filtro Inteligente
-            </span>
-            {activeCount > 0 && (
-              <button
-                type="button"
-                onClick={clearAll}
-                className="text-[11px] font-medium text-[#D91A1A] hover:underline cursor-pointer"
-              >
-                Limpar
-              </button>
-            )}
-          </div>
-          {FilterSections}
+/** Sidebar desktop de filtros. */
+export const SmartFilterBar: React.FC<FilterPanelProps> = ({ filters, onChange }) => {
+  const activeCount = countActiveFilters(filters);
+
+  const clearAll = () =>
+    onChange({
+      ...filters,
+      sizes: [],
+      colors: [],
+      fabrics: [],
+      supportLevels: [],
+    });
+
+  return (
+    <aside className="hidden w-full min-w-0 lg:block">
+      <div className="sticky top-24 w-full rounded-[12px] border border-[#EAE6DF] bg-[#FAFAFA] p-5">
+        <div className="mb-5 flex items-center justify-between border-b border-[#EAE6DF] pb-3">
+          <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-[#2B2B2B] uppercase">
+            <SlidersHorizontal className="h-3.5 w-3.5 text-[#C5A059]" />
+            Filtro Inteligente
+          </span>
+          {activeCount > 0 && (
+            <button
+              type="button"
+              onClick={clearAll}
+              className="text-[11px] font-medium text-[#D91A1A] hover:underline cursor-pointer"
+            >
+              Limpar
+            </button>
+          )}
         </div>
-      </aside>
-    </>
+        <FilterSections filters={filters} onChange={onChange} />
+      </div>
+    </aside>
   );
 };

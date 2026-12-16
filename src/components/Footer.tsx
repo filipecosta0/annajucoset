@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Check, Mail, ShieldCheck } from 'lucide-react';
+import { Check, Mail, MessageCircle, ShieldCheck } from 'lucide-react';
 import { MAIN_CATEGORIES } from '../data/catalog';
 import { useStore } from '../context/StoreContext';
 import { BrandLogo } from './BrandLogo';
@@ -35,11 +35,18 @@ export const Footer: React.FC = () => {
             </p>
             <div className="mt-5 flex items-center gap-3">
               <a
-                href="#instagram"
-                onClick={(e) => {
-                  e.preventDefault();
-                  showToast('@annajucloset no Instagram');
-                }}
+                href="https://wa.me/5575983403662?text=Ol%C3%A1%2C%20Annaju%20Closet!%20Gostaria%20de%20ajuda%20para%20escolher%20minhas%20pe%C3%A7as."
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp Annaju Closet"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#EAE6DF] bg-white text-[#6E6E6E] transition-colors hover:border-[#C5A059] hover:text-[#C5A059]"
+              >
+                <MessageCircle className="h-4 w-4" />
+              </a>
+              <a
+                href="https://www.instagram.com/annajuclosett"
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="Instagram Annaju Closet"
                 className="flex h-9 w-9 items-center justify-center rounded-full border border-[#EAE6DF] bg-white text-[#6E6E6E] transition-colors hover:border-[#C5A059] hover:text-[#C5A059]"
               >
@@ -50,13 +57,43 @@ export const Footer: React.FC = () => {
                 </svg>
               </a>
               <a
-                href="mailto:contato@annajucloset.com.br"
+                href="mailto:annajusocial1946@gmail.com"
                 aria-label="E-mail Annaju Closet"
                 className="flex h-9 w-9 items-center justify-center rounded-full border border-[#EAE6DF] bg-white text-[#6E6E6E] transition-colors hover:border-[#C5A059] hover:text-[#C5A059]"
               >
                 <Mail className="h-4 w-4" />
               </a>
             </div>
+            <ul className="mt-4 space-y-2 text-xs text-[#6E6E6E]">
+              <li>
+                <a
+                  href="https://wa.me/5575983403662"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-[#2B2B2B]"
+                >
+                  (75) 98340-3662
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.instagram.com/annajuclosett"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-[#2B2B2B]"
+                >
+                  @annajuclosett
+                </a>
+              </li>
+              <li>
+                <a
+                  href="mailto:annajusocial1946@gmail.com"
+                  className="break-all transition-colors hover:text-[#2B2B2B]"
+                >
+                  annajusocial1946@gmail.com
+                </a>
+              </li>
+            </ul>
           </div>
 
           {/* Categories */}
