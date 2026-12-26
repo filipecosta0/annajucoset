@@ -30,6 +30,7 @@ export const CheckoutPage: React.FC = () => {
     calculateCep,
     clearCart,
     addOrder,
+    appliedCoupon,
     showToast,
     couponLabel,
   } = useStore();
@@ -78,18 +79,45 @@ export const CheckoutPage: React.FC = () => {
 
     const finalTotal = paymentMethod === 'pix' ? pixTotal : totalWithShipping;
     const orderId = `AJ-${Math.floor(100000 + Math.random() * 900000)}`;
+    const now = new Date();
+    const orderInstallments = paymentMethod === 'credit' ? installments : 1;
+    const [rawCity, rawState] = cityState.split('/');
+    const safeCep = cepInput || '01424-001';
 
     addOrder({
       id: orderId,
-      date: new Date().toLocaleDateString('pt-BR'),
+      date: now.toLocaleDateString('pt-BR'),
+      createdAt: now.toISOString(),
       items: [...cart],
+      subtotal,
+      discountAmount,
+      couponCode: appliedCoupon && discountAmount > 0 ? appliedCoupon : null,
+      shippingCost,
+      shippingMethod,
       total: finalTotal,
       paymentMethod,
+      paymentStatus: paymentMethod === 'pix' ? 'pending' : 'approved',
+      installments: orderInstallments,
+      installmentValue: Math.round((finalTotal / orderInstallments) * 100) / 100,
       status:
         paymentMethod === 'pix'
           ? 'Aguardando pagamento Pix'
           : 'Pagamento aprovado',
-      cep: cepInput || '01424-001',
+      cep: safeCep,
+      customer: {
+        fullName: fullName.trim(),
+        email: email.trim(),
+        phone: phone.trim(),
+        cpf: cpf.trim(),
+      },
+      address: {
+        cep: safeCep,
+        street: street.trim() || 'Alameda Lorena',
+        number: number.trim() || 'S/N',
+        complement: complement.trim() || undefined,
+        city: (rawCity ?? '').trim() || 'São Paulo',
+        state: (rawState ?? '').trim().toUpperCase() || 'SP',
+      },
     });
 
     setConfirmedOrderId(orderId);

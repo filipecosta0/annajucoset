@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Heart, Menu, Search, ShoppingBag, Sparkles, User, X } from 'lucide-react';
+import { Heart, Menu, Search, ShoppingBag, User, X } from 'lucide-react';
 import { MAIN_CATEGORIES } from '../data/catalog';
-import { useCatalog } from '../context/CatalogContext';
 import { useStore } from '../context/StoreContext';
 import { BrandLogo } from './BrandLogo';
 
@@ -13,71 +12,26 @@ export const Header: React.FC = () => {
     setIsCartOpen,
     setIsSearchOpen,
     setIsAccountOpen,
-    setIsWelcomeOpen,
-    welcomeClaimedEmail,
-    appliedCoupon,
   } = useStore();
-  const { siteConfig } = useCatalog();
   const [scrolled, setScrolled] = useState(false);
-  const [messageIndex, setMessageIndex] = useState(0);
-  const topMessages = siteConfig.topBar.messages.map((message) => message.trim()).filter(Boolean);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => {
-    if (!siteConfig.topBar.active || topMessages.length < 2) return;
-    const timer = window.setInterval(() => {
-      setMessageIndex((current) => (current + 1) % topMessages.length);
-    }, 4200);
-    return () => window.clearInterval(timer);
-  }, [siteConfig.topBar.active, siteConfig.topBar.messages, topMessages.length]);
-
   return (
     <header className="sticky top-0 z-40 w-full max-w-full transition-all duration-300">
-      {/* Top thin announcement bar */}
-      {siteConfig.topBar.active && (
-      <div
-        className={`border-b border-white/20 bg-[#E31E18] text-white transition-all duration-300 overflow-hidden ${
-          scrolled ? 'max-h-0 opacity-0 border-none' : 'max-h-24 opacity-100'
-        }`}
-      >
-        <div className="mx-auto flex w-full max-w-7xl min-w-0 items-center justify-between gap-3 px-4 py-2 text-[11px] tracking-[0.08em] uppercase sm:px-6">
-          <span className="hidden shrink-0 text-white/90 sm:inline">
-            {siteConfig.topBar.leftText}
-          </span>
-          <p
-            key={topMessages[messageIndex % Math.max(topMessages.length, 1)]}
-            className="mx-auto min-w-0 flex-1 break-words text-center font-normal text-white sm:mx-0 animate-fade-in"
-          >
-            {topMessages[messageIndex % Math.max(topMessages.length, 1)]}
-          </p>
-          {!welcomeClaimedEmail ? (
-            <button
-              onClick={() => setIsWelcomeOpen(true)}
-              className="hidden shrink-0 items-center gap-1.5 text-[11px] font-bold text-white underline-offset-4 hover:underline md:inline-flex cursor-pointer"
-            >
-              <Sparkles className="h-3 w-3 text-[#F5D799]" />
-              {siteConfig.topBar.ctaText}
-            </button>
-          ) : (
-            <span className="hidden shrink-0 text-[11px] font-bold text-[#F5D799] md:inline">
-              {appliedCoupon ? `Cupom ${appliedCoupon} ativo` : 'Oferta ativa'}
-            </span>
-          )}
-        </div>
-      </div>
-      )}
-
       {/* Main sticky minimalist navbar */}
       <div
         className={`border-b border-[#F5D799]/35 bg-[#C81E1E] text-white transition-all duration-300 ${
-          scrolled ? 'py-2 shadow-[0_6px_24px_rgba(43,43,43,0.14)]' : 'py-3.5'
+          scrolled
+            ? 'py-2 shadow-[0_6px_24px_rgba(43,43,43,0.14)]'
+            : 'py-3.5 shadow-[0_2px_10px_rgba(43,43,43,0.06)]'
         }`}
       >
         <div className="mx-auto flex w-full max-w-7xl min-w-0 items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">

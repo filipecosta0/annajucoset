@@ -9,18 +9,17 @@ import {
   PIX_DISCOUNT_RATE,
   WELCOME_COUPON_CODE,
 } from '../data/catalog';
-import type { CartItem, Product, ProductColor, ShippingQuote, SizeOption } from '../types/store';
+import type {
+  CartItem,
+  OrderRecord,
+  Product,
+  ProductColor,
+  ShippingQuote,
+  SizeOption,
+} from '../types/store';
 import { useCatalog } from './CatalogContext';
 
-export interface OrderRecord {
-  id: string;
-  date: string;
-  items: CartItem[];
-  total: number;
-  paymentMethod: 'pix' | 'credit';
-  status: string;
-  cep: string;
-}
+export type { OrderRecord };
 
 interface StoreContextValue {
   cart: CartItem[];

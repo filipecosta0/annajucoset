@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Trash2 } from 'lucide-react';
 import { useCatalog } from '../../context/CatalogContext';
-import type { HeroBannerItem, TopBarConfig } from '../../types/store';
+import type { HeroBannerItem } from '../../types/store';
 import { ImagePicker } from './ImagePicker';
 import { cardClass, fieldClass, ghostBtnClass, labelClass, primaryBtnClass } from './ui';
 
@@ -21,24 +21,10 @@ const emptyBanner = (): HeroBannerItem => ({
 });
 
 export const AdminBanners: React.FC = () => {
-  const { siteConfig, updateTopBar, saveBanner, deleteBanner } = useCatalog();
-  const [topBar, setTopBar] = useState<TopBarConfig>(siteConfig.topBar);
+  const { siteConfig, saveBanner, deleteBanner } = useCatalog();
   const [banner, setBanner] = useState<HeroBannerItem>(emptyBanner);
   const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
-
-  const saveBar = (event: React.FormEvent) => {
-    event.preventDefault();
-    const messages = topBar.messages.map((item) => item.trim()).filter(Boolean);
-    if (messages.length === 0) {
-      setError('Escreva ao menos um aviso para a barra do topo.');
-      setNotice('');
-      return;
-    }
-    const saveError = updateTopBar({ ...topBar, messages, leftText: topBar.leftText.trim(), ctaText: topBar.ctaText.trim() });
-    setError(saveError ?? '');
-    setNotice(saveError ? '' : 'A barra de avisos da loja foi atualizada.');
-  };
 
   const submitBanner = (event: React.FormEvent) => {
     event.preventDefault();
@@ -86,82 +72,9 @@ export const AdminBanners: React.FC = () => {
         <p className="text-[11px] font-semibold tracking-[0.2em] text-[#C5A059] uppercase">Vitrine</p>
         <h1 className="font-editorial mt-1 text-4xl font-medium text-[#2B2B2B]">Anúncios e Banners</h1>
         <p className="mt-2 max-w-2xl text-sm text-[#6E6E6E]">
-          Os textos do topo e os banners da home mudam na loja assim que você salva.
+          Os banners editoriais da home mudam na loja assim que você salva.
         </p>
       </header>
-
-      <form onSubmit={saveBar} className={cardClass}>
-        <h2 className="font-editorial text-2xl text-[#2B2B2B]">Barra de avisos</h2>
-        <p className="mt-1 text-sm text-[#6E6E6E]">Os textos abaixo se revezam no topo da loja.</p>
-        <div className="mt-5 space-y-3">
-          {topBar.messages.map((message, index) => (
-            <div key={index} className="flex gap-2">
-              <input
-                aria-label={`Aviso ${index + 1}`}
-                value={message}
-                onChange={(event) => {
-                  const messages = [...topBar.messages];
-                  messages[index] = event.target.value;
-                  setTopBar({ ...topBar, messages });
-                }}
-                className={fieldClass}
-                placeholder="Frete Grátis acima de R$ 299,90"
-              />
-              <button
-                type="button"
-                className={ghostBtnClass}
-                onClick={() =>
-                  setTopBar({
-                    ...topBar,
-                    messages: topBar.messages.filter((_, messageIndex) => messageIndex !== index),
-                  })
-                }
-              >
-                Remover
-              </button>
-            </div>
-          ))}
-          <button
-            type="button"
-            className={ghostBtnClass}
-            onClick={() => setTopBar({ ...topBar, messages: [...topBar.messages, ''] })}
-          >
-            Adicionar aviso
-          </button>
-        </div>
-        <div className="mt-4 grid gap-4 md:grid-cols-2">
-          <div>
-            <label className={labelClass} htmlFor="bar-left">Texto à esquerda</label>
-            <input
-              id="bar-left"
-              value={topBar.leftText}
-              onChange={(event) => setTopBar({ ...topBar, leftText: event.target.value })}
-              className={fieldClass}
-            />
-          </div>
-          <div>
-            <label className={labelClass} htmlFor="bar-cta">Texto do convite</label>
-            <input
-              id="bar-cta"
-              value={topBar.ctaText}
-              onChange={(event) => setTopBar({ ...topBar, ctaText: event.target.value })}
-              className={fieldClass}
-            />
-          </div>
-        </div>
-        <label className="mt-4 flex items-center gap-2 text-sm">
-          <input
-            type="checkbox"
-            checked={topBar.active}
-            onChange={(event) => setTopBar({ ...topBar, active: event.target.checked })}
-            className="accent-[#C81E1E]"
-          />
-          Exibir barra de avisos
-        </label>
-        <button type="submit" className={`${primaryBtnClass} mt-5`}>
-          Salvar barra de avisos
-        </button>
-      </form>
 
       <form onSubmit={submitBanner} className={cardClass}>
         <div className="flex items-center justify-between gap-3">
