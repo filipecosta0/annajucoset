@@ -88,13 +88,6 @@ export interface Coupon {
   active: boolean;
 }
 
-export interface TopBarConfig {
-  active: boolean;
-  leftText: string;
-  messages: string[];
-  ctaText: string;
-}
-
 export interface HeroBannerItem {
   id: string;
   eyebrow: string;
@@ -111,7 +104,51 @@ export interface HeroBannerItem {
 }
 
 export interface SiteConfig {
-  topBar: TopBarConfig;
   heroBanners: HeroBannerItem[];
+}
+
+export type PaymentMethod = 'pix' | 'credit' | 'boleto';
+
+export type PaymentStatus = 'approved' | 'pending' | 'refused';
+
+export interface OrderCustomer {
+  fullName: string;
+  email: string;
+  phone: string;
+  cpf: string;
+}
+
+export interface OrderAddress {
+  cep: string;
+  street: string;
+  number: string;
+  complement?: string;
+  neighborhood?: string;
+  city: string;
+  state: string;
+}
+
+export interface OrderRecord {
+  id: string;
+  /** Data legível (dd/mm/aaaa) exibida na conta da cliente. */
+  date: string;
+  /** Data/hora ISO usada para ordenação e filtros do painel. */
+  createdAt?: string;
+  items: CartItem[];
+  subtotal?: number;
+  discountAmount?: number;
+  couponCode?: string | null;
+  shippingCost?: number;
+  shippingMethod?: 'standard' | 'express';
+  total: number;
+  paymentMethod: PaymentMethod;
+  paymentStatus?: PaymentStatus;
+  /** Número de parcelas (1 = à vista). */
+  installments?: number;
+  installmentValue?: number;
+  status: string;
+  cep: string;
+  customer?: OrderCustomer;
+  address?: OrderAddress;
 }
 

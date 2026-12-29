@@ -6,7 +6,6 @@ import type {
   MainCategorySlug,
   Product,
   SiteConfig,
-  TopBarConfig,
 } from '../types/store';
 
 const STORAGE_KEYS = {
@@ -29,7 +28,6 @@ interface CatalogContextValue {
   ) => { error: string | null; updated: number };
   saveCoupon: (coupon: Coupon) => string | null;
   deleteCoupon: (id: string) => string | null;
-  updateTopBar: (topBar: TopBarConfig) => string | null;
   saveBanner: (banner: HeroBannerItem) => string | null;
   deleteBanner: (id: string) => string | null;
 }
@@ -57,20 +55,14 @@ function isCouponList(value: unknown): value is Coupon[] {
 
 function isSiteConfig(value: unknown): value is SiteConfig {
   if (!value || typeof value !== 'object') return false;
-  const site = value as SiteConfig;
-  return Boolean(site.topBar) && Array.isArray(site.heroBanners);
+  const site = value as Partial<SiteConfig>;
+  return Array.isArray(site.heroBanners);
 }
 
-function normalizeSite(config: SiteConfig): SiteConfig {
-  const messages = (config.topBar.messages ?? []).map((item) => item.trim()).filter(Boolean);
+function normalizeSite(config: Partial<SiteConfig>): SiteConfig {
+  const banners = Array.isArray(config.heroBanners) ? config.heroBanners : [];
   return {
-    topBar: {
-      active: config.topBar.active !== false,
-      leftText: config.topBar.leftText || DEFAULT_SITE_CONFIG.topBar.leftText,
-      messages: messages.length > 0 ? messages : DEFAULT_SITE_CONFIG.topBar.messages,
-      ctaText: config.topBar.ctaText || DEFAULT_SITE_CONFIG.topBar.ctaText,
-    },
-    heroBanners: config.heroBanners.length > 0 ? config.heroBanners : DEFAULT_SITE_CONFIG.heroBanners,
+    heroBanners: banners.length > 0 ? banners : DEFAULT_SITE_CONFIG.heroBanners,
   };
 }
 
@@ -215,13 +207,6 @@ export const CatalogProvider: React.FC<{ children: React.ReactNode }> = ({ child
     return error;
   };
 
-  const updateTopBar = (topBar: TopBarConfig) => {
-    const next = normalizeSite({ ...siteConfig, topBar });
-    const error = persist(STORAGE_KEYS.site, next);
-    if (!error) setSiteConfig(next);
-    return error;
-  };
-
   const saveBanner = (banner: HeroBannerItem) => {
     const exists = siteConfig.heroBanners.some((item) => item.id === banner.id);
     const heroBanners = exists
@@ -253,7 +238,6 @@ export const CatalogProvider: React.FC<{ children: React.ReactNode }> = ({ child
       applyCategoryDiscount,
       saveCoupon,
       deleteCoupon,
-      updateTopBar,
       saveBanner,
       deleteBanner,
     }),

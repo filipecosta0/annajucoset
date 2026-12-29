@@ -1,10 +1,11 @@
 import React from 'react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
-import { Images, LogOut, Package, Store, Tag } from 'lucide-react';
+import { Images, LayoutDashboard, LogOut, Package, Store, Tag } from 'lucide-react';
 import { BrandLogo } from '../../components/BrandLogo';
 import { endAdminSession } from '../../lib/adminAuth';
 
 const LINKS = [
+  { to: '/admin/dashboard', label: 'Dashboard de Vendas', icon: LayoutDashboard },
   { to: '/admin/produtos', label: 'Gerenciar Produtos', icon: Package },
   { to: '/admin/promocoes', label: 'Promoções e Cupons', icon: Tag },
   { to: '/admin/anuncios', label: 'Anúncios e Banners', icon: Images },

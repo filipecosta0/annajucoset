@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Heart, Package, ShoppingBag, User, X } from 'lucide-react';
 import { formatBRL } from '../data/catalog';
+import { PAYMENT_METHOD_LABELS } from '../lib/orders';
 import { useCatalog } from '../context/CatalogContext';
 import { useStore } from '../context/StoreContext';
 
@@ -175,7 +176,7 @@ export const AccountModal: React.FC = () => {
                     <span>
                       {order.date} • {order.items.length}{' '}
                       {order.items.length === 1 ? 'peça' : 'peças'} (
-                      {order.paymentMethod === 'pix' ? 'Pix' : 'Cartão'})
+                      {PAYMENT_METHOD_LABELS[order.paymentMethod] ?? order.paymentMethod})
                     </span>
                     <strong className="text-sm text-[#2B2B2B]">
                       {formatBRL(order.total)}

@@ -510,15 +510,6 @@ export const DEFAULT_COUPONS: Coupon[] = [
 ];
 
 export const DEFAULT_SITE_CONFIG: SiteConfig = {
-  topBar: {
-    active: true,
-    leftText: 'Curadoria em Moda Íntima & Esportiva',
-    messages: [
-      'Frete Grátis acima de R$ 299,90 • Até 6x sem juros • 5% OFF no Pix',
-      '1ª Troca Grátis em até 30 dias • Envio rápido em 24h úteis',
-    ],
-    ctaText: 'Ganhe 10% OFF',
-  },
   heroBanners: [
     {
       id: 'lingerie',
